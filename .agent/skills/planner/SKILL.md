@@ -483,3 +483,4 @@ context:
 - [ ] Must-haves are derived from phase goal
 - [ ] Discovery level assessed (0-3)
 - [ ] TDD considered for complex logic
+- [ ] Context section contains NO previous SUMMARY.md files (reflexive chaining) — include only SPEC.md and source files actually needed

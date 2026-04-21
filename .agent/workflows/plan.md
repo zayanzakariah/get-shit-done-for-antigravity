@@ -287,7 +287,7 @@ For each plan, verify:
 - [ ] Done criteria are measurable
 - [ ] Context references exist
 
-**If issues found:** Fix and re-verify (max 3 iterations).
+**If issues found:** Fix only the specific plan with issues and re-verify that plan in isolation (max 3 iterations). Do not reload all plans between iterations — reference only the plan under repair.
 
 ---
 

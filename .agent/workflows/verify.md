@@ -35,12 +35,27 @@ The verifier checks the CODEBASE, not SUMMARY claims.
 
 <process>
 
-## 1. Load Verification Context
+## 0. Check for Previous Verification
+
+Before loading anything, check for existing VERIFICATION.md:
+
+```bash
+ls .gsd/phases/{phase}/*VERIFICATION.md 2>/dev/null
+```
+
+**If found with gaps → RE-VERIFICATION MODE:** Load only the previous VERIFICATION.md, extract the failed must-haves, and skip to Step 3. Only re-verify failed items (full check) and passed items (quick regression). Do NOT reload all context.
+
+**If not found → INITIAL MODE:** Continue to Step 1.
+
+---
+
+## 1. Load Verification Context (Initial Mode Only)
 
 Read:
 - Phase definition from `.gsd/ROADMAP.md`
 - Original requirements from `.gsd/SPEC.md`
-- All SUMMARY.md files from `.gsd/phases/{phase}/`
+
+Do NOT pre-load SUMMARY.md files. Load individual SUMMARY.md files on-demand only while verifying each specific must-have in Step 3.
 
 ---
 

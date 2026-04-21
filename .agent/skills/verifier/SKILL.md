@@ -53,15 +53,13 @@ Set `is_re_verification = false`, proceed with Step 1.
 Gather verification context:
 
 ```powershell
-# Phase PLANs and SUMMARYs
-Get-ChildItem ".gsd/phases/{N}/*-PLAN.md"
-Get-ChildItem ".gsd/phases/{N}/*-SUMMARY.md"
-
-# Phase goal from ROADMAP
+# Phase goal from ROADMAP only — do NOT load all PLANs/SUMMARYs upfront
 Select-String -Path ".gsd/ROADMAP.md" -Pattern "Phase {N}"
 ```
 
 Extract phase goal from ROADMAP.md. This is the outcome to verify, not the tasks.
+
+Load individual PLAN.md or SUMMARY.md files **on-demand only** while verifying each specific must-have in Steps 3-5. Loading all files upfront wastes thousands of tokens on context you may never need.
 
 ---
 
